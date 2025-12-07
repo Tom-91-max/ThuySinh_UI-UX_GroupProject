@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>User Dashboard - Aquatic Plant Advisor</title>
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+</head>
+<body class="app">
+
+  <!-- HEADER + SIDEBAR giống layout_user -->
+  <header class="app-header">
+    <div class="logo">Aquatic Plant Advisor</div>
+    <div class="header-right">
+      <span class="user-name">Hello, Alex</span>
+      <div class="avatar"></div>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <aside class="sidebar">
+      <div class="sidebar-section">Overview</div>
+      <a href="dashboard_user.html" class="sidebar-link active">Dashboard</a>
+
+      <div class="sidebar-section">Tanks</div>
+      <a href="../tanks/my_tanks.html" class="sidebar-link">My Tanks</a>
+      <a href="../monitoring/water_logs.html" class="sidebar-link">Monitoring</a>
+
+      <div class="sidebar-section">Community</div>
+      <a href="../qa/questions_list.html" class="sidebar-link">Q&A</a>
+      <a href="../community/posts_list.html" class="sidebar-link">Community Posts</a>
+      <a href="../image/identify_plant.html" class="sidebar-link">Identify Plant</a>
+
+      <div class="sidebar-section">Account</div>
+      <a href="../auth/profile.html" class="sidebar-link">Profile</a>
+      <a href="#" class="sidebar-link">Logout</a>
+    </aside>
+
+    <main class="content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Dashboard</h1>
+          <p class="page-subtitle">
+            Quick overview of your tanks, water logs and community activity.
+          </p>
+        </div>
+        <div class="page-actions">
+          <a href="../tanks/my_tanks.html" class="btn btn-secondary">My Tanks</a>
+          <a href="../qa/ask_question.html" class="btn btn-primary">Ask a Question</a>
+        </div>
+      </div>
+
+      <!-- Summary cards -->
+      <div class="grid-4">
+        <div class="card">
+          <div class="card-title">My Tanks</div>
+          <div class="card-subtitle">Total tanks you created</div>
+          <div class="card-metric">3</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Plants in Tanks</div>
+          <div class="card-subtitle">Total plants across all tanks</div>
+          <div class="card-metric">14</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Last Water Log</div>
+          <div class="card-subtitle">Latest measurement date</div>
+          <div class="card-metric">2025-12-01</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Open Questions</div>
+          <div class="card-subtitle">Your unresolved questions</div>
+          <div class="card-metric">2</div>
+        </div>
+      </div>
+
+      <!-- Two-column area -->
+      <div class="grid-2 mt-24">
+        <!-- Recent water logs -->
+        <div class="card">
+          <div class="card-title">Recent Water Logs</div>
+          <div class="card-subtitle">Last 5 entries across your tanks.</div>
+          <ul class="simple-list">
+            <li><strong>Tank #1</strong> • 2025-12-01 • pH 6.6 • 24°C • NO₃ 10</li>
+            <li><strong>Tank #2</strong> • 2025-11-29 • pH 7.0 • 26°C • NO₃ 20</li>
+            <li><strong>Tank #1</strong> • 2025-11-27 • pH 6.5 • 24°C • NO₃ 5</li>
+            <li><strong>Tank #3</strong> • 2025-11-25 • pH 7.2 • 25°C • NO₃ 15</li>
+            <li><strong>Tank #2</strong> • 2025-11-23 • pH 6.9 • 25°C • NO₃ 12</li>
+          </ul>
+        </div>
+
+        <!-- Community activity -->
+        <div class="card">
+          <div class="card-title">My Recent Activity</div>
+          <div class="card-subtitle">Latest questions and posts you interacted with.</div>
+          <ul class="simple-list">
+            <li>Question: <strong>“Why are my leaves turning yellow?”</strong> • 2 new answers</li>
+            <li>Post: <strong>“Beginner 60L Iwagumi”</strong> • 5 new comments</li>
+            <li>Answer accepted on <strong>“How to get rid of hair algae?”</strong></li>
+            <li>New comment on your post <strong>“Budget CO₂ setup”</strong></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard - Aquatic Plant Advisor</title>
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+</head>
+<body class="app">
+
+  <header class="app-header">
+    <div class="logo">Aquatic Plant Advisor – Admin</div>
+    <div class="header-right">
+      <span class="user-name">Hello, Admin</span>
+      <div class="avatar"></div>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <aside class="sidebar">
+      <div class="sidebar-section">Overview</div>
+      <a href="dashboard_admin.html" class="sidebar-link active">Admin Dashboard</a>
+
+      <div class="sidebar-section">Management</div>
+      <a href="../admin/plants_list.html" class="sidebar-link">Master Plants</a>
+      <a href="../admin/users_list.html" class="sidebar-link">Users & Roles</a>
+
+      <div class="sidebar-section">Content</div>
+      <a href="../qa/questions_list.html" class="sidebar-link">Q&A</a>
+      <a href="../community/posts_list.html" class="sidebar-link">Posts</a>
+
+      <div class="sidebar-section">Account</div>
+      <a href="../auth/profile.html" class="sidebar-link">Profile</a>
+      <a href="#" class="sidebar-link">Logout</a>
+    </aside>
+
+    <main class="content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Admin Dashboard</h1>
+          <p class="page-subtitle">
+            System overview: users, plants and community activity.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <div class="card-title">Total Users</div>
+          <div class="card-subtitle">All registered accounts</div>
+          <div class="card-metric">120</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Experts</div>
+          <div class="card-subtitle">Users with Expert role</div>
+          <div class="card-metric">8</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Master Plants</div>
+          <div class="card-subtitle">Plants in the central library</div>
+          <div class="card-metric">65</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Open Questions</div>
+          <div class="card-subtitle">Questions without Best Answer</div>
+          <div class="card-metric">23</div>
+        </div>
+      </div>
+
+      <div class="grid-2 mt-24">
+        <div class="card">
+          <div class="card-title">Recent User Registrations</div>
+          <div class="card-subtitle">Last 5 new users.</div>
+          <ul class="simple-list">
+            <li>user01@example.com • 2025-12-01</li>
+            <li>user02@example.com • 2025-11-30</li>
+            <li>aquascaper99@example.com • 2025-11-29</li>
+            <li>beginner_tank@example.com • 2025-11-28</li>
+            <li>green_leaf@example.com • 2025-11-27</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Recent Reports / Flags</div>
+          <div class="card-subtitle">Content that may need moderation.</div>
+          <ul class="simple-list">
+            <li>Question <strong>“Help, fish dying overnight”</strong> • 2 reports</li>
+            <li>Comment on <strong>“DIY CO₂ setup”</strong> • 1 report</li>
+            <li>Post <strong>“Off-topic sale”</strong> • 3 reports</li>
+          </ul>
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>
