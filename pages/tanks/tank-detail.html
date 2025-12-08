@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tank Detail</title>
+    <link rel="stylesheet" href="../../assets/css/main.css">
+</head>
+<body>
+    <div class="page-actions">
+        <a href="/my-tanks" class="btn btn-outline">My Tanks</a>
+        <a href="/tanks" class="btn btn-outline">All Tanks</a>
+        <a href="/" class="btn btn-outline">Dashboard</a>
+        <a href="/tanks/1/edit" class="btn btn-outline">Edit Tank</a>
+        <button type="button" class="btn btn-secondary" data-open-modal="add-plant-modal">
+            Add Plant
+        </button>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2>Tank Information</h2>
+        </div>
+        <div class="card-body tank-info-grid">
+            <div>
+                <div class="info-label">Name</div>
+                <div class="info-value">Low-tech 60cm</div>
+            </div>
+            <div>
+                <div class="info-label">Size</div>
+                <div class="info-value">60×30×36</div>
+            </div>
+            <div>
+                <div class="info-label">Volume</div>
+                <div class="info-value">65 L</div>
+            </div>
+            <div>
+                <div class="info-label">Substrate</div>
+                <div class="info-value">Aquasoil</div>
+            </div>
+            <div>
+                <div class="info-label">Light</div>
+                <div class="info-value">LED 30W, 8h/day</div>
+            </div>
+            <div>
+                <div class="info-label">CO₂</div>
+                <div class="info-value">Pressurized</div>
+            </div>
+            <div class="tank-description">
+                <div class="info-label">Description</div>
+                <div class="info-value">
+                    Demo description for this tank.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header tabs-header">
+            <ul class="tabs" data-tabs>
+                <li class="tab active" data-tab-target="#tab-plants">Plants</li>
+                <li class="tab" data-tab-target="#tab-water">Water Logs & Charts</li>
+            </ul>
+        </div>
+
+        <div class="card-body">
+            <div class="tab-pane active" id="tab-plants">
+                <div class="tab-pane-header">
+                    <h3>Plants in This Tank</h3>
+                    <button type="button" class="btn btn-secondary" data-open-modal="add-plant-modal">
+                        Add Plant
+                    </button>
+                </div>
+
+                <div class="empty-state small">
+                    <h4>No plants in this tank yet</h4>
+                    <p>Add plants from the library to start tracking growth and maintenance.</p>
+                    <button type="button" class="btn btn-secondary" data-open-modal="add-plant-modal">
+                        Add Plant to Tank
+                    </button>
+                </div>
+
+                <table class="table table-striped mt-16">
+                    <thead>
+                    <tr>
+                        <th>Plant Name</th>
+                        <th>Date Planted</th>
+                        <th>Note</th>
+                        <th class="text-right">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>Micranthemum 'Monte Carlo'</td>
+                        <td>2025-11-20</td>
+                        <td>Carpet plant, medium light.</td>
+                        <td class="text-right">
+                            <a href="#" class="btn btn-sm btn-outline">View</a>
+                            <button class="btn btn-sm btn-outline btn-danger">Remove</button>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-pane" id="tab-water">
+                <div class="tab-pane-header">
+                    <h3>Water Logs</h3>
+                    <button type="button" class="btn btn-secondary" data-toggle="water-log-form">
+                        Add Water Log
+                    </button>
+                </div>
+
+                <form class="water-log-form" data-water-log-form hidden>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="logged_at">Logged at</label>
+                            <input type="datetime-local" id="logged_at" name="logged_at">
+                        </div>
+                        <div class="form-group">
+                            <label for="ph">pH</label>
+                            <input type="number" step="0.01" id="ph" name="ph">
+                        </div>
+                        <div class="form-group">
+                            <label for="temperature">Temperature (°C)</label>
+                            <input type="number" step="0.1" id="temperature" name="temperature">
+                        </div>
+                        <div class="form-group">
+                            <label for="no3">NO₃ (ppm)</label>
+                            <input type="number" step="0.1" id="no3" name="no3">
+                        </div>
+                        <div class="form-group">
+                            <label for="gh">GH</label>
+                            <input type="number" step="0.1" id="gh" name="gh">
+                        </div>
+                        <div class="form-group">
+                            <label for="kh">KH</label>
+                            <input type="number" step="0.1" id="kh" name="kh">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Save Log</button>
+                        <button type="button" class="btn btn-outline" data-toggle="water-log-form">
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+
+                <h4 class="mt-24">History</h4>
+                <table class="table table-striped">
+                    <thead>
+                    <tr>
+                        <th>Logged at</th>
+                        <th>pH</th>
+                        <th>Temp (°C)</th>
+                        <th>NO₃</th>
+                        <th>GH</th>
+                        <th>KH</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>2025-11-25 20:15</td>
+                        <td>6.8</td>
+                        <td>24.5</td>
+                        <td>10</td>
+                        <td>5</td>
+                        <td>3</td>
+                    </tr>
+                    </tbody>
+                </table>
+
+                <h4 class="mt-24">Charts</h4>
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h5>pH Over Time</h5>
+                        <canvas id="chartPh"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h5>Temperature Over Time</h5>
+                        <canvas id="chartTemp"></canvas>
+                    </div>
+                </div>
+
+                <div class="advisory-card">
+                    <h5>Advisory</h5>
+                    <p class="advisory-message">
+                        Parameters look stable. Keep current maintenance schedule.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="add-plant-modal" aria-hidden="true">
+        <div class="modal-backdrop" data-close-modal></div>
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3>Add Plant to Tank</h3>
+                <button type="button" class="modal-close" data-close-modal>&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="plant-search">Search plant</label>
+                    <input type="text" id="plant-search" placeholder="Type plant name...">
+                </div>
+
+                <div class="plants-list">
+                    <div class="plant-item" data-plant-id="1">
+                        <div class="plant-name">Anubias nana</div>
+                        <div class="plant-meta">Low light, easy</div>
+                        <button class="btn btn-sm btn-secondary">Select</button>
+                    </div>
+                    <div class="plant-item" data-plant-id="2">
+                        <div class="plant-name">Rotala rotundifolia</div>
+                        <div class="plant-meta">Medium light, stem plant</div>
+                        <button class="btn btn-sm btn-secondary">Select</button>
+                    </div>
+                </div>
+
+                <hr class="mt-16 mb-16">
+
+                <form class="add-plant-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="date_planted">Date planted</label>
+                            <input type="date" id="date_planted" name="date_planted">
+                        </div>
+                        <div class="form-group form-group-full">
+                            <label for="plant_note">Note</label>
+                            <textarea id="plant_note" name="plant_note" rows="3"
+                                      placeholder="Optional note about this plant in this tank"></textarea>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            Add Plant
+                        </button>
+                        <button type="button" class="btn btn-outline" data-close-modal>
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../assets/js/main.js"></script>
+</body>
+</html>

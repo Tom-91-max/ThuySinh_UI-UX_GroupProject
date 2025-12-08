@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Tank</title>
+    <link rel="stylesheet" href="../../assets/css/main.css">
+</head>
+<body>
+    <div class="card">
+        <div class="card-header">
+            <h2>Tank Information</h2>
+        </div>
+        <div class="card-body">
+            <div class="form-top-actions mb-12">
+                <a href="/" class="btn btn-outline">Dashboard</a>
+                <a href="/my-tanks" class="btn btn-outline">My Tanks</a>
+                <a href="/tanks" class="btn btn-outline">All Tanks</a>
+            </div>
+
+            <form id="tank-form" method="POST">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name">Tank Name <span class="required">*</span></label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="size">Size (L×W×H, cm)</label>
+                        <input type="text" id="size" name="size" placeholder="e.g. 60×30×36">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="volume">Volume (L)</label>
+                        <input type="number" id="volume" name="volume" min="0" step="0.1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="substrate">Substrate</label>
+                        <input type="text" id="substrate" name="substrate" placeholder="e.g. Aquasoil, sand...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="light">Light</label>
+                        <input type="text" id="light" name="light" placeholder="e.g. LED 30W, 8h/day">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="co2">CO₂</label>
+                        <select id="co2" name="co2">
+                            <option value="none">None</option>
+                            <option value="low">Low</option>
+                            <option value="pressurized">Pressurized</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group form-group-full">
+                        <label for="description">Description</label>
+                        <textarea id="description" name="description" rows="4"
+                                  placeholder="Short description about this tank..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        Save
+                    </button>
+                    <a href="/my-tanks" class="btn btn-outline">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Tanks</title>
+    <link rel="stylesheet" href="../../assets/css/main.css">
+</head>
+<body>
+    <div class="page-action-bar mb-12">
+        <a href="/" class="btn btn-outline">Dashboard</a>
+        <a href="/tanks" class="btn btn-outline">All Tanks</a>
+        <a href="/tanks/create" class="btn btn-primary">Create Tank</a>
+    </div>
+
+    <div class="card empty-state" id="empty-tanks-state">
+        <h2>You don't have any tanks yet</h2>
+        <p>Create your first tank to start tracking plants and water parameters.</p>
+        <a href="/tanks/create" class="btn btn-primary">
+            Create New Tank
+        </a>
+    </div>
+
+    <div class="card" id="tanks-list-card">
+        <div class="card-header">
+            <h2>Your Tanks</h2>
+        </div>
+        <div class="card-body">
+            <table class="table table-striped">
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Size</th>
+                    <th>Volume (L)</th>
+                    <th>Created</th>
+                    <th class="text-right">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>Low-tech 60cm</td>
+                    <td>60×30×36</td>
+                    <td>65</td>
+                    <td>2025-11-10</td>
+                    <td class="text-right">
+                        <a href="#" class="btn btn-sm btn-outline">View</a>
+                        <a href="#" class="btn btn-sm btn-outline">Edit</a>
+                        <button type="button" class="btn btn-sm btn-outline btn-danger">
+                            Delete
+                        </button>
+                        <a href="#" class="btn btn-sm btn-secondary">
+                            Add Plant
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="../../assets/js/main.js"></script>
+</body>
+</html>
