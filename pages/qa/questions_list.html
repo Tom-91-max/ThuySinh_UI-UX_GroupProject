@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Q&A – Questions List</title>
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <script defer src="../../assets/js/main.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="user">
+      <span class="user-name">Hello, User</span>
+      <div class="avatar"></div>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <aside class="sidebar">
+      <div class="sidebar-section">Overview</div>
+      <a href="../common/dashboard_user.html" class="sidebar-link">Dashboard</a>
+
+      <div class="sidebar-section">Tanks</div>
+      <a href="../tanks/my_tanks.html" class="sidebar-link">My Tanks</a>
+      <a href="../monitoring/water_logs.html" class="sidebar-link">Monitoring</a>
+
+      <div class="sidebar-section">Community</div>
+      <a href="./questions_list.html" class="sidebar-link active">Q&A</a>
+      <a href="../community/posts_list.html" class="sidebar-link">Community Posts</a>
+      <a href="../image/identify_plant.html" class="sidebar-link">Identify Plant</a>
+
+      <div class="sidebar-section">Account</div>
+      <a href="../auth/profile.html" class="sidebar-link">Profile</a>
+      <a href="#" class="sidebar-link">Logout</a>
+    </aside>
+
+    <main class="content page">
+      <div class="toolbar" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+        <input type="text" id="q-search" placeholder="Search questions..." style="min-width:220px" />
+        <select id="q-status" style="width:180px">
+          <option value="">All status</option>
+          <option value="open">Open</option>
+          <option value="resolved">Resolved</option>
+        </select>
+        <a class="btn" href="./ask_question.html">Ask Question</a>
+      </div>
+
+      <table class="table" id="q-table">
+        <thead>
+          <tr><th style="width:44%">Title</th><th style="width:18%">Author</th><th style="width:12%">Answers</th><th style="width:14%">Date</th><th style="width:12%">Status</th></tr>
+        </thead>
+        <tbody>
+          <tr data-status="open">
+            <td><a href="./question_detail.html?id=101">Cây TCB bị vàng lá – chỉnh pH thế nào?</a></td>
+            <td>Nam Nguyen</td><td>3</td><td>2025-03-05</td><td>Open</td>
+          </tr>
+          <tr data-status="resolved">
+            <td><a href="./question_detail.html?id=102">Đèn bao nhiêu giờ/ngày cho bể 60cm?</a></td>
+            <td>Mai Anh</td><td>5</td><td>2025-02-26</td><td>Resolved</td>
+          </tr>
+          <tr data-status="open">
+            <td><a href="./question_detail.html?id=103">NO3 cao kéo dài, xử lý sao?</a></td>
+            <td>Hoang Le</td><td>1</td><td>2025-02-20</td><td>Open</td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+  </div>
+
+  <script>
+    // Simple client-side filter (prototype)
+    const qSearch = document.getElementById('q-search');
+    const qStatus = document.getElementById('q-status');
+    const qTableBody = document.querySelector('#q-table tbody');
+    function applyFilter(){
+      const term = (qSearch.value || '').toLowerCase().trim();
+      const status = qStatus.value;
+      Array.from(qTableBody.rows).forEach(row=>{
+        const title = row.cells[0].innerText.toLowerCase();
+        const st = row.getAttribute('data-status');
+        const okTerm = !term || title.includes(term);
+        const okStatus = !status || st === status;
+        row.style.display = (okTerm && okStatus) ? '' : 'none';
+      });
+    }
+    qSearch.addEventListener('input', applyFilter);
+    qStatus.addEventListener('change', applyFilter);
+  </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Q&A – My Questions</title>
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <script defer src="../../assets/js/main.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="user">
+      <span class="user-name">Hello, User</span>
+      <div class="avatar"></div>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <aside class="sidebar">
+      <div class="sidebar-section">Overview</div>
+      <a href="../common/dashboard_user.html" class="sidebar-link">Dashboard</a>
+
+      <div class="sidebar-section">Tanks</div>
+      <a href="../tanks/my_tanks.html" class="sidebar-link">My Tanks</a>
+      <a href="../monitoring/water_logs.html" class="sidebar-link">Monitoring</a>
+
+      <div class="sidebar-section">Community</div>
+      <a href="./questions_list.html" class="sidebar-link active">Q&A</a>
+      <a href="../community/posts_list.html" class="sidebar-link">Community Posts</a>
+      <a href="../image/identify_plant.html" class="sidebar-link">Identify Plant</a>
+
+      <div class="sidebar-section">Account</div>
+      <a href="../auth/profile.html" class="sidebar-link">Profile</a>
+      <a href="#" class="sidebar-link">Logout</a>
+    </aside>
+
+    <main class="content page">
+      <h2 style="margin:0 0 12px">My Questions</h2>
+      <table class="table">
+        <thead>
+          <tr><th style="width:44%">Title</th><th style="width:14%">Created</th><th style="width:12%">Answers</th><th style="width:12%">Status</th><th style="width:18%">Actions</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>NO3 cao, cây chậm phát triển</td><td>2025-02-22</td><td>4</td><td>Resolved</td>
+            <td><a class="btn" href="./question_detail.html?id=500">View</a></td>
+          </tr>
+          <tr>
+            <td>Đèn bao nhiêu giờ/ngày cho bể 60cm?</td><td>2025-02-11</td><td>1</td><td>Open</td>
+            <td><a class="btn" href="./question_detail.html?id=501">View</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+  </div>
+</body>
+</html>

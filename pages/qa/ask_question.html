@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Q&A – Ask Question</title>
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <script defer src="../../assets/js/main.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="user">
+      <span class="user-name">Hello, User</span>
+      <div class="avatar"></div>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <aside class="sidebar">
+      <div class="sidebar-section">Overview</div>
+      <a href="../common/dashboard_user.html" class="sidebar-link">Dashboard</a>
+
+      <div class="sidebar-section">Tanks</div>
+      <a href="../tanks/my_tanks.html" class="sidebar-link">My Tanks</a>
+      <a href="../monitoring/water_logs.html" class="sidebar-link">Monitoring</a>
+
+      <div class="sidebar-section">Community</div>
+      <a href="./questions_list.html" class="sidebar-link active">Q&A</a>
+      <a href="../community/posts_list.html" class="sidebar-link">Community Posts</a>
+      <a href="../image/identify_plant.html" class="sidebar-link">Identify Plant</a>
+
+      <div class="sidebar-section">Account</div>
+      <a href="../auth/profile.html" class="sidebar-link">Profile</a>
+      <a href="#" class="sidebar-link">Logout</a>
+    </aside>
+
+    <main class="content page">
+      <form class="ask-form" onsubmit="event.preventDefault(); alert('Posted (prototype)');">
+        <label>Tiêu đề *</label>
+        <input type="text" placeholder="Nhập tiêu đề câu hỏi..." required />
+        <label>Nội dung *</label>
+        <textarea placeholder="Mô tả bể, thông số gần đây, bạn đã thử gì..." required></textarea>
+        <label>Liên kết bể (tùy chọn)</label>
+        <select>
+          <option value="">— Chọn bể —</option>
+          <option>60cm – Iwagumi</option>
+          <option>45cm – Low tech</option>
+        </select>
+        <label>Ảnh minh họa (tùy chọn)</label>
+        <input type="file" accept="image/*" />
+        <label>Tags</label>
+        <input type="text" placeholder="VD: NO3, pH, ánh sáng" />
+        <div style="margin-top:10px;display:flex;gap:8px">
+          <button class="btn" type="submit">Post Question</button>
+          <button class="btn" type="reset">Clear</button>
+        </div>
+      </form>
+    </main>
+  </div>
+</body>
+</html>

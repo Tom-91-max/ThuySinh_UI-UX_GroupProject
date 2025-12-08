@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Q&A – Question Detail</title>
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <script defer src="../../assets/js/main.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="user">
+      <span class="user-name">Hello, User</span>
+      <div class="avatar"></div>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <aside class="sidebar">
+      <div class="sidebar-section">Overview</div>
+      <a href="../common/dashboard_user.html" class="sidebar-link">Dashboard</a>
+
+      <div class="sidebar-section">Tanks</div>
+      <a href="../tanks/my_tanks.html" class="sidebar-link">My Tanks</a>
+      <a href="../monitoring/water_logs.html" class="sidebar-link">Monitoring</a>
+
+      <div class="sidebar-section">Community</div>
+      <a href="./questions_list.html" class="sidebar-link active">Q&A</a>
+      <a href="../community/posts_list.html" class="sidebar-link">Community Posts</a>
+      <a href="../image/identify_plant.html" class="sidebar-link">Identify Plant</a>
+
+      <div class="sidebar-section">Account</div>
+      <a href="../auth/profile.html" class="sidebar-link">Profile</a>
+      <a href="#" class="sidebar-link">Logout</a>
+    </aside>
+
+    <main class="content page">
+      <!-- Card: Question -->
+      <article class="question-card">
+        <h2 style="margin:0 0 8px">Cây trân châu bò bị vàng lá – nên chỉnh pH thế nào?</h2>
+        <div class="meta">Hỏi bởi <strong>Nam Nguyen</strong> • 2025-03-05 • Status: <span class="badge">Open</span></div>
+        <p style="margin:14px 0">Bể 60cm, CO₂ 2 giọt/s. Gần đây lá vàng nhạt. pH đo khoảng 6.0–6.2. Xin lời khuyên tối ưu.</p>
+        <img alt="uploaded" src="https://placehold.co/960x420" style="width:100%;border-radius:12px;border:1px solid #1d2a44"/>
+      </article>
+
+      <!-- Card: Answers (Best Answer on top) -->
+      <section class="answers">
+        <div class="answer best">
+          <div class="meta">Trả lời bởi <strong>Mai Anh (Expert)</strong> • 2025-03-06</div>
+          <span class="badge" style="margin:6px 0 8px;display:inline-block">Best Answer</span>
+          <p>pH 6.0–6.2 là ổn cho TCB; quan trọng là **ổn định**. Ánh sáng 7–8h/ngày; NO3 ~10–20ppm; tránh tăng pH quá nhanh.</p>
+        </div>
+
+        <div class="answer">
+          <div class="meta">Trả lời bởi <strong>Hoang Le</strong> • 2025-03-06</div>
+          <p>Có thể thiếu vi lượng. Bổ sung vi lượng tổng hợp 2–3 lần/tuần.</p>
+          <button class="btn" style="margin-top:8px">Mark as Best</button>
+        </div>
+
+        <div class="answer">
+          <div class="meta">Trả lời bởi <strong>Tuan Vo</strong> • 2025-03-07</div>
+          <p>Giảm thời gian đèn 30 phút và theo dõi 1–2 tuần.</p>
+          <button class="btn" style="margin-top:8px">Mark as Best</button>
+        </div>
+      </section>
+
+      <!-- Form Answer -->
+      <section class="answer-form">
+        <h3 style="margin-top:0">Your Answer</h3>
+        <form onsubmit="event.preventDefault(); alert('Submitted (prototype)');">
+          <label class="meta" for="answer">Nội dung</label>
+          <textarea id="answer" placeholder="Chia sẻ kinh nghiệm của bạn..." required></textarea>
+          <label class="meta" style="display:block;margin:10px 0 6px">Ảnh minh họa (tùy chọn)</label>
+          <input type="file" accept="image/*" />
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <button class="btn" type="submit">Submit Answer</button>
+            <button class="btn" type="reset">Clear</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
