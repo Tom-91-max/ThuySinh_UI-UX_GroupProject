@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Community Posts - Aquatic Plant Advisor</title>
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="app">
+
+  <header class="app-header">
+    <div class="logo">Aquatic Plant Advisor</div>
+    <div class="header-right">
+      <span class="user-name">Hello, User</span>
+      <div class="avatar"></div>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <aside class="sidebar">
+      <div class="sidebar-section">Overview</div>
+      <a href="../common/dashboard_user.html" class="sidebar-link">Dashboard</a>
+      <div class="sidebar-section">Community</div>
+      <a href="posts_list.html" class="sidebar-link active">Posts</a>
+      <a href="create_post.html" class="sidebar-link">Create Post</a>
+      <a href="my_posts.html" class="sidebar-link">My Posts</a>
+      <div class="sidebar-section">Account</div>
+      <a href="../auth/profile.html" class="sidebar-link">Profile</a>
+      <a href="#" class="sidebar-link">Logout</a>
+    </aside>
+
+    <main class="content">
+      <div class="max-w-6xl mx-auto p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h1 class="text-2xl font-semibold">Community Posts</h1>
+            <p class="text-sm text-slate-500 mt-1">Discover and share with the community</p>
+          </div>
+          <div>
+            <a href="create_post.html" class="px-3 py-2 rounded bg-indigo-600 text-white text-sm">New Post</a>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow p-4">
+          <div class="flex gap-3 mb-4">
+            <input id="postSearch" type="text" placeholder="Search posts..." class="flex-1 border rounded px-3 py-2 text-sm" />
+            <select id="categoryFilter" class="border rounded px-3 py-2 text-sm">
+              <option value="">All Categories</option>
+              <option>General</option>
+              <option>Plant Care</option>
+              <option>Tank Setup</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Card 1 -->
+            <article class="border rounded-lg p-4 hover:shadow-lg transition">
+              <h2 class="text-lg font-semibold">How to grow Anubias faster</h2>
+              <p class="text-sm text-slate-600 mt-2">Short excerpt of the post that invites the reader to click and read more. Keep it concise and engaging.</p>
+              <div class="mt-3 flex items-center justify-between text-xs text-slate-500">
+                <div>By Alex Nguyen • 2 hours ago</div>
+                <a href="post_detail.html" class="text-indigo-600">Read</a>
+              </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="border rounded-lg p-4 hover:shadow-lg transition">
+              <h2 class="text-lg font-semibold">Best substrate for carpet plants</h2>
+              <p class="text-sm text-slate-600 mt-2">Quick excerpt giving the main idea and enticing the user to open the full post.</p>
+              <div class="mt-3 flex items-center justify-between text-xs text-slate-500">
+                <div>By Linh Tran • 1 day ago</div>
+                <a href="post_detail.html" class="text-indigo-600">Read</a>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

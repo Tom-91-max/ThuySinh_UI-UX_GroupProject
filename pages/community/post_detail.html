@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Post Detail - Aquatic Plant Advisor</title>
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="app">
+
+  <header class="app-header">
+    <div class="logo">Aquatic Plant Advisor</div>
+    <div class="header-right">
+      <span class="user-name">Hello, User</span>
+      <div class="avatar"></div>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <aside class="sidebar">
+  <div class="sidebar-section">Community</div>
+  <a href="posts_list.html" class="sidebar-link">Posts</a>
+  <a href="create_post.html" class="sidebar-link">Create Post</a>
+  <a href="my_posts.html" class="sidebar-link">My Posts</a>
+
+  <div class="sidebar-section">Plant Log</div>
+  <a href="../plantlog/plant_logs_list.html" class="sidebar-link">Plant Logs</a>
+    </aside>
+
+    <main class="content">
+      <div class="max-w-4xl mx-auto p-6">
+        <article class="bg-white rounded-lg shadow p-6">
+          <header>
+            <h1 class="text-2xl font-bold">How to grow Anubias faster</h1>
+            <div class="text-sm text-slate-500 mt-1">By Alex Nguyen • 2 hours ago</div>
+          </header>
+
+          <section class="prose prose-slate mt-4">
+            <p>This is the full content of the post. Use rich text here — paragraphs, lists, images, etc. This front-end shows how content will be displayed in a readable format.</p>
+            <p>Example: keep substrates clean, provide moderate light, and avoid sudden changes in water chemistry.</p>
+          </section>
+        </article>
+
+        <div class="mt-6 bg-white rounded-lg shadow p-6">
+          <h3 class="text-lg font-semibold">Comments</h3>
+          <ul class="mt-4 space-y-4">
+            <li class="border rounded p-3">
+              <div class="text-sm font-medium">Lily Tran <span class="text-xs text-slate-500">• 1 hour ago</span></div>
+              <div class="text-sm text-slate-700 mt-1">Great tips — worked well for my tank!</div>
+            </li>
+            <li class="border rounded p-3">
+              <div class="text-sm font-medium">Pham Duc <span class="text-xs text-slate-500">• 2 days ago</span></div>
+              <div class="text-sm text-slate-700 mt-1">I moved Anubias to low light and it's fine.</div>
+            </li>
+          </ul>
+
+          <form class="mt-6">
+            <label class="block text-sm font-medium text-slate-700">Add a comment</label>
+            <textarea rows="4" class="mt-1 block w-full rounded border border-slate-200 px-3 py-2" placeholder="Write your comment..."></textarea>
+            <div class="flex items-center gap-3 mt-3">
+              <input type="file" accept="image/*" class="text-sm" />
+              <button class="ml-auto px-3 py-2 bg-indigo-600 text-white rounded">Post Comment</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

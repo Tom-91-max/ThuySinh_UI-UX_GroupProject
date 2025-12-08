@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Identify Plant - Aquatic Plant Advisor</title>
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="app">
+
+  <header class="app-header">
+    <div class="logo">Aquatic Plant Advisor</div>
+    <div class="header-right">
+      <span class="user-name">Hello, Alex</span>
+      <div class="avatar"></div>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <aside class="sidebar">
+      <div class="sidebar-section">Overview</div>
+      <a href="../common/dashboard_user.html" class="sidebar-link">Dashboard</a>
+
+      <div class="sidebar-section">Tanks</div>
+      <a href="../tanks/my_tanks.html" class="sidebar-link">My Tanks</a>
+      <a href="../monitoring/water_logs.html" class="sidebar-link">Monitoring</a>
+
+      <div class="sidebar-section">Community</div>
+      <a href="../qa/questions_list.html" class="sidebar-link">Q&A</a>
+      <a href="../community/posts_list.html" class="sidebar-link">Community Posts</a>
+      <a href="identify_plant.html" class="sidebar-link active">Identify Plant</a>
+
+  <div class="sidebar-section">Plant Log</div>
+  <a href="../plantlog/plant_logs_list.html" class="sidebar-link">Plant Logs</a>
+
+  <div class="sidebar-section">Account</div>
+  <a href="../auth/profile.html" class="sidebar-link">Profile</a>
+  <a href="#" class="sidebar-link">Logout</a>
+    </aside>
+
+    <main class="content">
+      <div class="max-w-6xl mx-auto p-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-2xl font-semibold">Identify Your Plant</h1>
+            <p class="text-sm text-slate-500 mt-1">Upload a clear photo of your aquatic plant. The system will suggest the most similar plants from the master library.</p>
+          </div>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-1">
+            <div class="bg-white rounded-lg shadow p-6 text-center">
+              <input id="plant-image" type="file" accept="image/*" class="hidden" />
+              <label for="plant-image" id="dropzone" class="cursor-pointer block rounded border-2 border-dashed border-slate-200 p-8 hover:border-indigo-400">
+                <svg class="mx-auto h-10 w-10 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16l-3-3m0 0l3-3m-3 3h18"/></svg>
+                <p class="mt-3 text-sm">Drag & drop your photo here<br><strong>or click to browse</strong></p>
+                <p class="mt-2 text-xs text-slate-400">Supported: JPG, PNG • Max 10MB • Best result with close-up shot</p>
+              </label>
+              <button id="identifyBtn" class="mt-4 inline-flex items-center px-4 py-2 bg-indigo-600 text-white rounded">Upload & Identify</button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2">
+            <div id="results" class="hidden">
+              <h2 class="text-lg font-medium">Identification Results</h2>
+              <p class="text-sm text-slate-500 mb-4">Top 3 most similar plants from master library</p>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white rounded-lg shadow p-4 flex flex-col items-start gap-3">
+                  <img src="../../assets/img/plants/anubias.jpg" alt="Anubias" class="w-full h-36 object-cover rounded" />
+                  <h3 class="font-semibold">Anubias barteri var. nana</h3>
+                  <p class="text-sm text-slate-500">Similarity: <strong>94.7%</strong></p>
+                  <span class="inline-flex items-center px-2 py-1 bg-green-100 text-green-800 rounded text-xs">Easy</span>
+                  <a href="#" class="mt-auto inline-flex items-center px-3 py-1 bg-indigo-600 text-white rounded text-sm">View Detail</a>
+                </div>
+
+                <div class="bg-white rounded-lg shadow p-4 flex flex-col items-start gap-3">
+                  <img src="../../assets/img/plants/bucephalandra.jpg" alt="Bucephalandra" class="w-full h-36 object-cover rounded" />
+                  <h3 class="font-semibold">Bucephalandra sp.</h3>
+                  <p class="text-sm text-slate-500">Similarity: <strong>87.2%</strong></p>
+                  <span class="inline-flex items-center px-2 py-1 bg-amber-100 text-amber-800 rounded text-xs">Medium</span>
+                  <a href="#" class="mt-auto inline-flex items-center px-3 py-1 bg-indigo-600 text-white rounded text-sm">View Detail</a>
+                </div>
+
+                <div class="bg-white rounded-lg shadow p-4 flex flex-col items-start gap-3">
+                  <img src="../../assets/img/plants/java-fern.jpg" alt="Java Fern" class="w-full h-36 object-cover rounded" />
+                  <h3 class="font-semibold">Microsorum pteropus</h3>
+                  <p class="text-sm text-slate-500">Similarity: <strong>81.5%</strong></p>
+                  <span class="inline-flex items-center px-2 py-1 bg-green-100 text-green-800 rounded text-xs">Easy</span>
+                  <a href="#" class="mt-auto inline-flex items-center px-3 py-1 bg-indigo-600 text-white rounded text-sm">View Detail</a>
+                </div>
+              </div>
+            </div>
+
+            <div id="emptyResults" class="bg-white rounded-lg shadow p-6 text-center">
+              <p class="text-slate-500">No identification yet. Upload a photo to get started.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        const plantImageInput = document.getElementById('plant-image');
+        const identifyBtn = document.getElementById('identifyBtn');
+        const results = document.getElementById('results');
+        const emptyResults = document.getElementById('emptyResults');
+
+        document.getElementById('dropzone').addEventListener('click', () => plantImageInput.click());
+
+        identifyBtn.addEventListener('click', () => {
+          if (!plantImageInput.files || plantImageInput.files.length === 0) {
+            alert('Please select an image first.');
+            return;
+          }
+          emptyResults.classList.add('hidden');
+          results.classList.remove('hidden');
+        });
+
+        const dropzone = document.getElementById('dropzone');
+        ['dragenter','dragover'].forEach(evt => dropzone.addEventListener(evt, (e) => { e.preventDefault(); dropzone.classList.add('border-indigo-300','bg-slate-50'); }));
+        ['dragleave','drop'].forEach(evt => dropzone.addEventListener(evt, (e) => { e.preventDefault(); dropzone.classList.remove('border-indigo-300','bg-slate-50'); }));
+        dropzone.addEventListener('drop', (e) => {
+          const dt = e.dataTransfer;
+          if (dt && dt.files && dt.files.length) {
+            plantImageInput.files = dt.files;
+          }
+        });
+      </script>
+    </main>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Add New Plant - Admin</title>
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="app">
+
+  <header class="app-header">
+    <div class="logo">Aquatic Plant Advisor – Admin</div>
+    <div class="header-right">
+      <span class="user-name">Hello, Admin</span>
+      <div class="avatar"></div>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <aside class="sidebar">
+      <div class="sidebar-section">Overview</div>
+      <a href="../common/dashboard_admin.html" class="sidebar-link">Admin Dashboard</a>
+
+      <div class="sidebar-section">Management</div>
+      <a href="plants_list.html" class="sidebar-link active">Master Plants</a>
+      <a href="users_list.html" class="sidebar-link">Users & Roles</a>
+
+      <div class="sidebar-section">Content</div>
+      <a href="../qa/questions_list.html" class="sidebar-link">Q&A</a>
+      <a href="../community/posts_list.html" class="sidebar-link">Posts</a>
+
+  <div class="sidebar-section">Plant Log</div>
+  <a href="../plantlog/plant_logs_list.html" class="sidebar-link">Plant Logs</a>
+
+  <div class="sidebar-section">Account</div>
+  <a href="../auth/profile.html" class="sidebar-link">Profile</a>
+  <a href="#" class="sidebar-link">Logout</a>
+    </aside>
+
+    <main class="content">
+      <div class="max-w-6xl mx-auto p-6 mt-[-20px]">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-3xl font-extrabold leading-tight">Add New Plant</h1>
+            <p class="text-sm text-slate-500 mt-2">Create or edit plant entries for the master library. Fill required fields and upload clear photos for best result.</p>
+          </div>
+          <div class="hidden sm:flex items-center gap-3">
+            <a href="plants_list.html" class="text-sm text-slate-600 hover:text-slate-900">Back to Plants</a>
+          </div>
+        </div>
+
+        <div class="mt-6 bg-white rounded-2xl shadow-lg overflow-hidden">
+          <div class="p-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+              <form id="plantForm" class="lg:col-span-2 space-y-6" novalidate>
+                <fieldset class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label for="name" class="block text-sm font-medium text-slate-700">Plant Name <span class="text-red-500">*</span></label>
+                    <input id="name" name="name" required class="mt-1 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="e.g. Anubias barteri var. nana" />
+                    <p id="nameError" class="hidden text-xs text-red-600 mt-1">Name is required</p>
+                  </div>
+                  <div>
+                    <label for="scientific" class="block text-sm font-medium text-slate-700">Scientific Name</label>
+                    <input id="scientific" name="scientific" class="mt-1 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 shadow-sm" placeholder="e.g. Anubias barteri var. nana" />
+                  </div>
+                </fieldset>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <label for="difficulty" class="block text-sm font-medium text-slate-700">Difficulty <span class="text-red-500">*</span></label>
+                    <select id="difficulty" name="difficulty" required class="mt-1 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2">
+                      <option value="">Choose</option>
+                      <option>Easy</option>
+                      <option>Medium</option>
+                      <option>Hard</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="light" class="block text-sm font-medium text-slate-700">Light Requirement <span class="text-red-500">*</span></label>
+                    <select id="light" name="light" required class="mt-1 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2">
+                      <option value="">Choose</option>
+                      <option>Low</option>
+                      <option>Low - Medium</option>
+                      <option>Medium</option>
+                      <option>Medium - High</option>
+                      <option>High</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="co2" class="block text-sm font-medium text-slate-700">CO₂</label>
+                    <select id="co2" name="co2" class="mt-1 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2">
+                      <option>Not required</option>
+                      <option>Recommended</option>
+                      <option>Required</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-sm font-medium text-slate-700">pH Range <span class="text-red-500">*</span></label>
+                    <div class="flex gap-2 mt-1">
+                      <input name="ph_min" type="number" step="0.1" class="w-1/2 rounded-lg border border-slate-200 px-3 py-2" placeholder="6.0" />
+                      <input name="ph_max" type="number" step="0.1" class="w-1/2 rounded-lg border border-slate-200 px-3 py-2" placeholder="7.5" />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-slate-700">Temperature Range (°C) <span class="text-red-500">*</span></label>
+                    <div class="flex gap-2 mt-1">
+                      <input name="temp_min" type="number" class="w-1/2 rounded-lg border border-slate-200 px-3 py-2" placeholder="22" />
+                      <input name="temp_max" type="number" class="w-1/2 rounded-lg border border-slate-200 px-3 py-2" placeholder="28" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-sm font-medium text-slate-700">Growth Rate</label>
+                    <select name="growth" class="mt-1 block w-full rounded-lg border border-slate-200 px-3 py-2">
+                      <option>Slow</option>
+                      <option>Medium</option>
+                      <option>Fast</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-slate-700">Placement</label>
+                    <input name="placement" class="mt-1 block w-full rounded-lg border border-slate-200 px-3 py-2" placeholder="Foreground, Midground, Epiphyte..." />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-sm font-medium text-slate-700">Description / Care Guide</label>
+                  <textarea name="description" rows="6" class="mt-1 block w-full rounded-lg border border-slate-200 px-3 py-2" placeholder="Write detailed care information..."></textarea>
+                </div>
+
+                <div>
+                  <label class="block text-sm font-medium text-slate-700">Upload Images (multiple)</label>
+                  <div id="dropArea" class="mt-3 border-2 border-dashed border-slate-200 rounded-lg p-4 text-center hover:border-indigo-300 transition-colors">
+                    <input id="plantImages" type="file" multiple accept="image/*" class="hidden" />
+                    <div class="flex flex-col items-center justify-center">
+                      <svg class="h-10 w-10 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 15a4 4 0 0 0 4 4h10a4 4 0 0 0 0-8 5 5 0 0 0-9.9-.7A4 4 0 0 0 3 15z"/></svg>
+                      <p class="mt-2 text-sm text-slate-600">Drag & drop images here, or <button type="button" id="browseBtn" class="text-indigo-600 underline">browse</button></p>
+                      <p class="text-xs text-slate-400 mt-1">Max 10 files, 10MB each • JPG/PNG</p>
+                    </div>
+                  </div>
+                  <div id="thumbs" class="mt-4 grid grid-cols-3 sm:grid-cols-4 gap-3"></div>
+                  <p id="uploadNote" class="text-xs text-slate-500 mt-2">No images selected</p>
+                </div>
+
+                <div class="flex items-center gap-3 pt-2">
+                  <button id="saveBtn" type="submit" class="inline-flex items-center px-4 py-2 bg-indigo-600 text-white rounded-lg shadow">Save Plant</button>
+                  <a href="plants_list.html" class="inline-flex items-center px-4 py-2 border rounded-lg text-sm">Cancel</a>
+                </div>
+              </form>
+
+              <aside class="p-4 lg:p-6 bg-gradient-to-b from-slate-50 to-white rounded-lg border border-slate-100">
+                <h3 class="text-sm font-medium text-slate-700">Preview</h3>
+                <div id="previewLarge" class="mt-3 flex items-center justify-center border border-dashed border-slate-200 rounded-lg h-48 overflow-hidden bg-white">
+                  <img id="mainPreview" src="../../assets/img/plants/placeholder.jpg" alt="Preview" class="max-h-full object-contain" />
+                </div>
+                <p id="previewNote" class="text-xs text-slate-500 mt-3">No image uploaded yet</p>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" class="fixed bottom-6 right-6 hidden bg-slate-900 text-white px-4 py-2 rounded shadow">Saved</div>
+
+      <script>
+        const plantImages = document.getElementById('plantImages');
+        const dropArea = document.getElementById('dropArea');
+        const browseBtn = document.getElementById('browseBtn');
+        const thumbs = document.getElementById('thumbs');
+        const uploadNote = document.getElementById('uploadNote');
+        const mainPreview = document.getElementById('mainPreview');
+        const previewNote = document.getElementById('previewNote');
+        const toast = document.getElementById('toast');
+
+        let filesList = [];
+        const MAX_FILES = 10;
+        const MAX_SIZE = 10 * 1024 * 1024; 
+
+        function renderThumbs() {
+          thumbs.innerHTML = '';
+          if (filesList.length === 0) {
+            uploadNote.textContent = 'No images selected';
+            mainPreview.src = '../../assets/img/plants/placeholder.jpg';
+            previewNote.textContent = 'No image uploaded yet';
+            return;
+          }
+          uploadNote.textContent = filesList.length + ' file(s) selected';
+          previewNote.textContent = filesList.length + ' file(s) selected';
+          filesList.forEach((file, idx) => {
+            const url = URL.createObjectURL(file);
+            const wrap = document.createElement('div');
+            wrap.className = 'relative rounded overflow-hidden border';
+            wrap.style.height = '84px';
+            const img = document.createElement('img');
+            img.src = url;
+            img.className = 'object-cover w-full h-full';
+            img.alt = file.name;
+            img.addEventListener('click', () => {
+              mainPreview.src = url;
+            });
+            const removeBtn = document.createElement('button');
+            removeBtn.type = 'button';
+            removeBtn.className = 'absolute top-1 right-1 bg-white rounded-full p-0.5 text-xs';
+            removeBtn.innerHTML = '&times;';
+            removeBtn.addEventListener('click', () => {
+              filesList.splice(idx, 1);
+              renderThumbs();
+            });
+            wrap.appendChild(img);
+            wrap.appendChild(removeBtn);
+            thumbs.appendChild(wrap);
+          });
+        }
+
+        function addFiles(fileList) {
+          const incoming = Array.from(fileList);
+          for (const f of incoming) {
+            if (filesList.length >= MAX_FILES) break;
+            if (f.size > MAX_SIZE) { alert(f.name + ' is too large; max 10MB'); continue; }
+            filesList.push(f);
+          }
+          renderThumbs();
+        }
+
+        browseBtn.addEventListener('click', () => plantImages.click());
+        plantImages.addEventListener('change', (e) => addFiles(e.target.files));
+
+        ['dragenter','dragover'].forEach(ev => dropArea.addEventListener(ev, (e) => { e.preventDefault(); dropArea.classList.add('border-indigo-300','bg-slate-50'); }));
+        ['dragleave','drop'].forEach(ev => dropArea.addEventListener(ev, (e) => { e.preventDefault(); dropArea.classList.remove('border-indigo-300','bg-slate-50'); }));
+        dropArea.addEventListener('drop', (e) => {
+          const dt = e.dataTransfer;
+          if (dt && dt.files && dt.files.length) addFiles(dt.files);
+        });
+
+        const plantForm = document.getElementById('plantForm');
+        plantForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('name');
+          const difficulty = document.getElementById('difficulty');
+          const light = document.getElementById('light');
+          let ok = true;
+          if (!name.value.trim()) { document.getElementById('nameError').classList.remove('hidden'); ok = false; } else { document.getElementById('nameError').classList.add('hidden'); }
+          if (!difficulty.value) { difficulty.classList.add('ring-2','ring-red-200'); ok = false; } else { difficulty.classList.remove('ring-2','ring-red-200'); }
+          if (!light.value) { light.classList.add('ring-2','ring-red-200'); ok = false; } else { light.classList.remove('ring-2','ring-red-200'); }
+          if (!ok) return;
+
+          toast.textContent = 'Plant saved (demo)';
+          toast.classList.remove('hidden');
+          setTimeout(() => toast.classList.add('hidden'), 3000);
+
+        });
+      </script>
+    </main>
+  </div>
+</body>
+</html>

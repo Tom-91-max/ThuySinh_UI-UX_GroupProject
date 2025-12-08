@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Master Plants - Admin</title>
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="app">
+
+  <header class="app-header">
+    <div class="logo">Aquatic Plant Advisor – Admin</div>
+    <div class="header-right">
+      <span class="user-name">Hello, Admin</span>
+      <div class="avatar"></div>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <aside class="sidebar">
+      <div class="sidebar-section">Overview</div>
+      <a href="../common/dashboard_admin.html" class="sidebar-link">Admin Dashboard</a>
+
+      <div class="sidebar-section">Management</div>
+      <a href="plants_list.html" class="sidebar-link active">Master Plants</a>
+      <a href="users_list.html" class="sidebar-link">Users & Roles</a>
+
+      <div class="sidebar-section">Content</div>
+      <a href="../qa/questions_list.html" class="sidebar-link">Q&A</a>
+      <a href="../community/posts_list.html" class="sidebar-link">Posts</a>
+
+  <div class="sidebar-section">Plant Log</div>
+  <a href="../plantlog/plant_logs_list.html" class="sidebar-link">Plant Logs</a>
+
+  <div class="sidebar-section">Account</div>
+  <a href="../auth/profile.html" class="sidebar-link">Profile</a>
+  <a href="#" class="sidebar-link">Logout</a>
+    </aside>
+
+    <main class="content">
+      <div class="max-w-7xl mx-auto ">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-2xl font-semibold">Master Plants Library</h1>
+            <p class="text-sm text-slate-500 mt-1">Total: 65 plants • Used in 142 tanks</p>
+          </div>
+          <div>
+            <a href="plant_form.html" class="px-3 py-2 rounded bg-indigo-600 text-white text-sm">Add New Plant</a>
+          </div>
+        </div>
+
+        <div class="mt-6 bg-white rounded-lg shadow">
+          <div class="p-4 border-b flex gap-4 items-center">
+            <input type="text" placeholder="Search plant name..." class="flex-1 border rounded px-3 py-2 text-sm" />
+            <select class="border rounded px-3 py-2 text-sm">
+              <option>All Difficulty</option>
+              <option>Easy</option>
+              <option>Medium</option>
+              <option>Hard</option>
+            </select>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200">
+              <thead class="bg-slate-50">
+                <tr>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-slate-600">ID</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-slate-600">Name</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-slate-600">Scientific</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-slate-600">Difficulty</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-slate-600">Light</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-slate-600">pH</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-slate-600">Temp</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-slate-600">Images</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-slate-600">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="bg-white divide-y divide-slate-100">
+                <tr class="hover:bg-slate-50">
+                  <td class="px-4 py-4">1</td>
+                  <td class="px-4 py-4 font-medium">Anubias barteri var. nana</td>
+                  <td class="px-4 py-4">Anubias barteri var. nana</td>
+                  <td class="px-4 py-4"><span class="inline-flex items-center rounded-full bg-green-100 px-2 py-1 text-xs font-semibold text-green-800">Easy</span></td>
+                  <td class="px-4 py-4">Low - Medium</td>
+                  <td class="px-4 py-4">6.0–7.5</td>
+                  <td class="px-4 py-4">22–28°C</td>
+                  <td class="px-4 py-4">12</td>
+                  <td class="px-4 py-4 flex gap-2">
+                    <a href="plant_form.html?id=1" class="px-2 py-1 rounded border text-sm">Edit</a>
+                    <button class="px-2 py-1 rounded bg-red-600 text-white text-sm">Delete</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="px-4 py-4">2</td>
+                  <td class="px-4 py-4 font-medium">Java Fern</td>
+                  <td class="px-4 py-4">Microsorum pteropus</td>
+                  <td class="px-4 py-4"><span class="inline-flex items-center rounded-full bg-green-100 px-2 py-1 text-xs font-semibold text-green-800">Easy</span></td>
+                  <td class="px-4 py-4">Low - Medium</td>
+                  <td class="px-4 py-4">6.0–7.5</td>
+                  <td class="px-4 py-4">20–28°C</td>
+                  <td class="px-4 py-4">8</td>
+                  <td class="px-4 py-4 flex gap-2">
+                    <a href="plant_form.html?id=2" class="px-2 py-1 rounded border text-sm">Edit</a>
+                    <button class="px-2 py-1 rounded bg-red-600 text-white text-sm">Delete</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
